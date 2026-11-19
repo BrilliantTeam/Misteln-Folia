@@ -36,10 +36,10 @@ index 30815c8970b1f1c88a3c7bb5fd36efd915f1687d..c63ac013c8199f93070bbd67ec5a1dce
          } else {
              final Optional<String> gitBranch = PaperVersionFetcher.BUILD_INFO.gitBranch();
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 43006c22f26b9b3ff83d6d9511a8f29921b7f46d..1f9073cb78507be8b4135c0dfbf1d5db0a09874a 100644
+index 4dec88d3445b4de22d686a1c8f3ad19c038ee640..e677f7f2a58bcbc471e17ed3db6487d1dcc4a160 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -21,7 +21,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
+@@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
      @Override
      protected LineReader buildReader(LineReaderBuilder builder) {
          builder

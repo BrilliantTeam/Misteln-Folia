@@ -5,10 +5,10 @@ Subject: [PATCH] Smooth same-region teleport for non-player-controlled
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 366a896e65c9625b8e8d97cf69c0d1fe4ebbd0e6..cf069dc7cb9be03694b3746c84d7d6e392a89158 100644
+index 851bb3a045e2ed73eee886377a4e4269356efc40..a392d23134fd8d845a94da30982538af4f96f17a 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4633,9 +4633,18 @@ public abstract class Entity
+@@ -4638,9 +4638,18 @@ public abstract class Entity
                  && ca.spottedleaf.moonrise.common.util.TickThread.isTickThreadFor(destination, ca.spottedleaf.moonrise.common.util.CoordinateUtils.getChunkX(pos), ca.spottedleaf.moonrise.common.util.CoordinateUtils.getChunkZ(pos), 8)
                  && (((teleportFlags & TELEPORT_FLAG_LOAD_CHUNK) == 0L) || destination.areChunksLoadedForMove(this.getBoundingBoxAt(pos.x, pos.y, pos.z)))) {
              boolean hasPassengers = !this.passengers.isEmpty();
@@ -28,7 +28,7 @@ index 366a896e65c9625b8e8d97cf69c0d1fe4ebbd0e6..cf069dc7cb9be03694b3746c84d7d6e3
                  // Note: The client does not accept position updates for controlled entities. So, we must
                  // perform a lot of tracker updates here to make it all work out.
  
-@@ -4650,7 +4659,7 @@ public abstract class Entity
+@@ -4655,7 +4664,7 @@ public abstract class Entity
              if (hasPassengers) {
                  passengerTree.restore();
                  // re-add to the tracker once the tree is restored

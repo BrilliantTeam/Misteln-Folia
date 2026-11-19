@@ -5,7 +5,7 @@ Subject: [PATCH] Upgrade Bukkit item meta data from 1.21.1 to 1.21.4
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemFactory.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemFactory.java
-index 01271bd7484f75664ac14bc10ad7abc78fa88b8c..ca62144e7e21a4e4bc8e6eccb59a1826012e6b57 100644
+index b496eb046592f73430371ddb6153791c2c8fe7b6..69a148c2742feb3f413d752e16abc1d5bb384080 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemFactory.java
 @@ -48,6 +48,7 @@ public final class CraftItemFactory implements ItemFactory {

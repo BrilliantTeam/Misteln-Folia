@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable death Message Only Broadcast To
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 6bb34d13d6806f93a67b0d8fc63a272e7b4172d2..896452e2ecdd15e4a9167a506e5562555867b7a7 100644
+index feb1a72f3d2765dacb354f34723ababec458a27e..88a5cfc24534942aee3caaddd0a8d51453d58ea0 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -1365,6 +1365,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1372,6 +1372,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              // Paper - moved up to sendClientboundPlayerCombatKillPacket()
              this.sendClientboundPlayerCombatKillPacket(event.getShowDeathMessages(), deathScreenMessage); // Paper - Expand PlayerDeathEvent
              Team team = this.getTeam();

@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable settings
 
 
 diff --git a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-index eb868697ecf198db9cf0a89d14553fc5d9a2ad2f..941a8fa8da8292e061e303251fb5c055e2aa44df 100644
+index 4494faf9d916815b21e9021dba7c15c6387aad21..9d3d87aed7c2eb12a7f068a5f4b7ef4ff48f841f 100644
 --- a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
 +++ b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-@@ -407,4 +407,28 @@ public class GlobalConfiguration extends ConfigurationPart {
+@@ -410,4 +410,28 @@ public class GlobalConfiguration extends ConfigurationPart {
          }
      }
      // Folia end - threaded regions

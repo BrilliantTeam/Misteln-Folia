@@ -5,10 +5,10 @@ Subject: [PATCH] Folia -> Misteln-Folia in-game display names
 
 
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfo.java b/src/main/java/io/papermc/paper/ServerBuildInfo.java
-index 652ff54e7c50412503725d628bfe72ed03059790..4a276f73b3d2f2f9ff562841e2220d25aca38582 100644
+index 614b3d9f11b544379ec8facb8860d951d5a0ba3a..068fc0bea634c06ccd9efc56a3985775836b2743 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfo.java
 +++ b/src/main/java/io/papermc/paper/ServerBuildInfo.java
-@@ -19,6 +19,13 @@ public interface ServerBuildInfo {
+@@ -18,6 +18,13 @@ public interface ServerBuildInfo {
       */
      Key BRAND_PAPER_ID = Key.key("papermc", "paper");
  
@@ -23,10 +23,10 @@ index 652ff54e7c50412503725d628bfe72ed03059790..4a276f73b3d2f2f9ff562841e2220d25
       * Gets the {@code ServerBuildInfo}.
       *
 diff --git a/src/main/java/org/bukkit/command/defaults/VersionCommand.java b/src/main/java/org/bukkit/command/defaults/VersionCommand.java
-index 29756f4ea6c6abf3b35106ee05a4f9ffd404a6af..494ba9c13fff84a1f2dcd44a6a4388b4a9a34211 100644
+index f4dd936d79995014651326b41af706bae179a5a1..827f6b84b5d6a62a4ba4cd8636dc56b3588c27a2 100644
 --- a/src/main/java/org/bukkit/command/defaults/VersionCommand.java
 +++ b/src/main/java/org/bukkit/command/defaults/VersionCommand.java
-@@ -194,7 +194,7 @@ public class VersionCommand extends BukkitCommand {
+@@ -195,7 +195,7 @@ public class VersionCommand extends BukkitCommand {
                  return;
              }
              versionWaiters.add(sender);
