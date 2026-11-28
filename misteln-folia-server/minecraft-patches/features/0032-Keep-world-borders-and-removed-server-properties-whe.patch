@@ -30,7 +30,7 @@ index 458a1025d36655de7aa1bad9f2e7544626508be7..b85b0084621c23f71303b983b863b4e8
      public final int queryPort = this.get("query.port", 25565);
      public final boolean enableRcon = this.get("enable-rcon", false);
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 882874b3513e1bdc32f03751e8adc359b882d33a..48b7b46e4c80b6b70208d4bf7a672364a89ce2c9 100644
+index 0c3993cabba01bc84333d250b221f55aaf36832a..20574ba2a4005d885ad5508700b94af1d9b1cbae 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -594,7 +594,19 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
