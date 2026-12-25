@@ -5,10 +5,10 @@ Subject: [PATCH] Add main hand override for machine actions
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-index 8852a7116c6d1978ebe7c2ad333dbf871ad281ae..c5f88db3add66601913bdef4b1c3ef5ecd967c32 100644
+index 42e0d3320f3e0636e9481b73bd8bb5f6e5ab938f..11aa10d74695807c98e6f59697bcbe49c916b929 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftPlayer.java
-@@ -3238,6 +3238,13 @@ public class CraftPlayer extends CraftHumanEntity implements Player, PluginMessa
+@@ -3233,6 +3233,13 @@ public class CraftPlayer extends CraftHumanEntity implements Player, PluginMessa
      }
      // Paper end
  

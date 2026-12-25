@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable advancement broadcast settings
 
 
 diff --git a/net/minecraft/server/PlayerAdvancements.java b/net/minecraft/server/PlayerAdvancements.java
-index df4f74ccedd50fe50c857128d1cf73b92a64cda1..e494bcb7cde75b06eb194e830f025fcf889b6d8d 100644
+index 50d7dfbc7865a4a55ef1b2bad58e33189f92b0c1..70afe540eedac5cb1feab5e5cfff2f025691ca64 100644
 --- a/net/minecraft/server/PlayerAdvancements.java
 +++ b/net/minecraft/server/PlayerAdvancements.java
-@@ -193,6 +193,7 @@ public class PlayerAdvancements {
+@@ -192,6 +192,7 @@ public class PlayerAdvancements {
                  holder.value().display().ifPresent(display -> {
                      // Paper start - Add Adventure message to PlayerAdvancementDoneEvent
                      if (event.message() != null && this.player.level().getGameRules().get(GameRules.SHOW_ADVANCEMENT_MESSAGES)) {

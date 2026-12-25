@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable slab half break settings
 
 
 diff --git a/net/minecraft/server/level/ServerPlayerGameMode.java b/net/minecraft/server/level/ServerPlayerGameMode.java
-index f2b4023b14a7032c6de5827157f2d3c75957cd1c..968e517ca65f122950940ad191ea9d3ce8242345 100644
+index 75b87f5ae920cb5354c2572a349553a19fc44ca0..61a3414f6f230a00c02ba5c3c5e5dfa02a8488db 100644
 --- a/net/minecraft/server/level/ServerPlayerGameMode.java
 +++ b/net/minecraft/server/level/ServerPlayerGameMode.java
-@@ -401,6 +401,7 @@ public class ServerPlayerGameMode {
+@@ -403,6 +403,7 @@ public class ServerPlayerGameMode {
                  }
                  return false;
              }
@@ -17,10 +17,10 @@ index f2b4023b14a7032c6de5827157f2d3c75957cd1c..968e517ca65f122950940ad191ea9d3c
          // CraftBukkit end
  
 diff --git a/net/minecraft/world/level/block/SlabBlock.java b/net/minecraft/world/level/block/SlabBlock.java
-index 1ef682bf3cbb3bb50d5d627d26f7f72654b21af6..b72683dc87736bf86c632dcbda67118307d6def4 100644
+index 9cc0ad7ca53287dbdab2164ac88059caf8feafc9..cf7c443e86f54c35de7edb081ec0e75b5e8dc0fa 100644
 --- a/net/minecraft/world/level/block/SlabBlock.java
 +++ b/net/minecraft/world/level/block/SlabBlock.java
-@@ -132,4 +132,25 @@ public class SlabBlock extends Block implements SimpleWaterloggedBlock {
+@@ -133,4 +133,25 @@ public class SlabBlock extends Block implements SimpleWaterloggedBlock {
              default -> false;
          };
      }

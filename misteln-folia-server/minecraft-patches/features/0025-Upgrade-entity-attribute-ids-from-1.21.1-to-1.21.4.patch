@@ -5,7 +5,7 @@ Subject: [PATCH] Upgrade entity attribute ids from 1.21.1 to 1.21.4
 
 
 diff --git a/net/minecraft/world/entity/ai/attributes/AttributeInstance.java b/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
-index a3e182893ca8f5d2a1463234efddbe8fa6e66cbe..ffa54c1904911255ea17170ae582b0e526e7dfb5 100644
+index a4147334d2432757ea7077479e7db3a1a46fbf97..69755f3615c9facb5810560c6cd045746d88fdcc 100644
 --- a/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
 +++ b/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
 @@ -227,9 +227,28 @@ public class AttributeInstance {

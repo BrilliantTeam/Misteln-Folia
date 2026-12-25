@@ -5,10 +5,10 @@ Subject: [PATCH] Allow-sand-duplication
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 50fdaf0dc566f9965ed664669993b394e74a37fd..851bb3a045e2ed73eee886377a4e4269356efc40 100644
+index 09566be8a69c0c9f463d1a3bdf3e3989d1a25a13..dc5f5b867c57c1377de47041ee772137761c251f 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4747,13 +4747,16 @@ public abstract class Entity
+@@ -4757,13 +4757,16 @@ public abstract class Entity
                          targetPos, 16, // load 16 blocks to be safe from block physics
                          ca.spottedleaf.concurrentutil.util.Priority.HIGH,
                          (chunks) -> {
@@ -27,7 +27,7 @@ index 50fdaf0dc566f9965ed664669993b394e74a37fd..851bb3a045e2ed73eee886377a4e4269
                                      false, false,
                                      Relative.union(Relative.DELTA, Set.of(Relative.X_ROT)),
                                      TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET),
-@@ -4956,6 +4959,11 @@ public abstract class Entity
+@@ -4966,6 +4969,11 @@ public abstract class Entity
              || !this.canPortalAsync(destination, takePassengers)) {
              return false;
          }
@@ -39,7 +39,7 @@ index 50fdaf0dc566f9965ed664669993b394e74a37fd..851bb3a045e2ed73eee886377a4e4269
  
          Vec3 initialPosition = this.position();
          ChunkPos initialPositionChunk = new ChunkPos(
-@@ -5020,8 +5028,8 @@ public abstract class Entity
+@@ -5030,8 +5038,8 @@ public abstract class Entity
                          info.postTeleportTransition().onTransition(teleported);
                      }
  
@@ -51,7 +51,7 @@ index 50fdaf0dc566f9965ed664669993b394e74a37fd..851bb3a045e2ed73eee886377a4e4269
                  }
              );
 diff --git a/net/minecraft/world/entity/item/FallingBlockEntity.java b/net/minecraft/world/entity/item/FallingBlockEntity.java
-index 97d137339aa6995b9c1044e5e072d278e0caf3fc..170106b38264e8e24797530040db791ca01e787f 100644
+index 627839e825d93012103ae1a920944308cf884129..81e982fbf764b3954cb1b826f49bba8cc91b95e9 100644
 --- a/net/minecraft/world/entity/item/FallingBlockEntity.java
 +++ b/net/minecraft/world/entity/item/FallingBlockEntity.java
 @@ -72,7 +72,7 @@ public class FallingBlockEntity extends Entity {
@@ -64,7 +64,7 @@ index 97d137339aa6995b9c1044e5e072d278e0caf3fc..170106b38264e8e24797530040db791c
      public boolean autoExpire = true; // Paper - Expand FallingBlock API
  
 diff --git a/net/minecraft/world/level/block/EndPortalBlock.java b/net/minecraft/world/level/block/EndPortalBlock.java
-index a0aaacdb40ce2e9d305f9f234aa398ad8ecd1b65..df963d22f8ea176314489806444269e21167096f 100644
+index da466878229996a812fd17c90dede834adfa6d46..b6835795fc85bda62c522ff7206a66fa85191f44 100644
 --- a/net/minecraft/world/level/block/EndPortalBlock.java
 +++ b/net/minecraft/world/level/block/EndPortalBlock.java
 @@ -65,6 +65,13 @@ public class EndPortalBlock extends BaseEntityBlock implements Portal {

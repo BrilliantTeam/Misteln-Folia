@@ -37,7 +37,7 @@ index 5a5f6d387a6e763cd673af3d2821f84d0119056e..197885a1231d0548fae6967812a232c0
      void serializeInternal(final Map<String, Tag> internalTags) {
          // Paper start - new serialization format
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java
-index cd778432ef349b0ed2a2164ea0e93fd9712ded04..014606d0174f94255b9ce2050f5003b88b3efc8e 100644
+index a42237be61856eabea1e054d576e11d1b45e745c..28a36197a4a4c4540ed141858d3f3f1137b941b4 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java
 @@ -841,6 +841,21 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat

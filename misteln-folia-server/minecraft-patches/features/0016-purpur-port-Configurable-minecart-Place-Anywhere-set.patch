@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable minecart Place Anywhere settings
 
 
 diff --git a/net/minecraft/world/item/MinecartItem.java b/net/minecraft/world/item/MinecartItem.java
-index 2ce6aecf5e34528c9601ce2f071bebd6c2f47243..65f087b2fd90a028c406b442b2f386c3dff7b5ae 100644
+index c4f12909fd8bea9dcf87d38442eab399bd3029d2..efd71177347cbd96030c5cb00298cd7cec6a133f 100644
 --- a/net/minecraft/world/item/MinecartItem.java
 +++ b/net/minecraft/world/item/MinecartItem.java
-@@ -30,7 +30,8 @@ public class MinecartItem extends Item {
+@@ -26,7 +26,8 @@ public class MinecartItem extends Item {
          BlockPos pos = context.getClickedPos();
          BlockState blockState = level.getBlockState(pos);
          if (!blockState.is(BlockTags.RAILS)) {

@@ -5,7 +5,7 @@ Subject: [PATCH] purpur-port: Configurable nether Wart Affected By Bonemeal
 
 
 diff --git a/net/minecraft/world/level/block/NetherWartBlock.java b/net/minecraft/world/level/block/NetherWartBlock.java
-index fcd93b9c78e4705861f345defe2a94f3626306dd..199eb9ddf52f9f5597a21c9724149bc7ab58d155 100644
+index c2f946112148b8f6bdd416e6ca4ae63959aa430d..970be133a56196137457abc148bcd6e96f193fdb 100644
 --- a/net/minecraft/world/level/block/NetherWartBlock.java
 +++ b/net/minecraft/world/level/block/NetherWartBlock.java
 @@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;

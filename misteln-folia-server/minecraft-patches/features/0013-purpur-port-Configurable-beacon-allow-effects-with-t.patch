@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable beacon allow effects with tinted
 
 
 diff --git a/net/minecraft/world/level/block/entity/BeaconBlockEntity.java b/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
-index a3b95d765706f8780e25bfbd460c2ab0450ddaee..880135a55230cb405ca345ee2bbb9abbaf1f8b18 100644
+index 678d986e3f286bfc710c10984de29d23a2433368..0ad472374853e54a434d494a35c810d4f1dbcb98 100644
 --- a/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
-@@ -71,6 +71,7 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
+@@ -70,6 +70,7 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
      private List<BeaconBeamOwner.Section> checkingBeamSections = new ArrayList<>();
      public int levels;
      private int lastCheckY;
@@ -16,15 +16,15 @@ index a3b95d765706f8780e25bfbd460c2ab0450ddaee..880135a55230cb405ca345ee2bbb9abb
      public @Nullable Holder<MobEffect> primaryPower;
      public @Nullable Holder<MobEffect> secondaryPower;
      private @Nullable Component name;
-@@ -172,6 +173,7 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
+@@ -171,6 +172,7 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
              checkPos = pos;
-             entity.checkingBeamSections = Lists.newArrayList();
+             entity.checkingBeamSections = new ArrayList<>();
              entity.lastCheckY = checkPos.getY() - 1;
 +            entity.checkingTintedGlass = false; // purpur-port - Fix shading glass and beacon
          } else {
              checkPos = new BlockPos(x, entity.lastCheckY + 1, z);
          }
-@@ -197,7 +199,11 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
+@@ -196,7 +198,11 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
                      }
                  }
              } else {
@@ -37,7 +37,7 @@ index a3b95d765706f8780e25bfbd460c2ab0450ddaee..880135a55230cb405ca345ee2bbb9abb
                      entity.checkingBeamSections.clear();
                      entity.lastCheckY = lastSetBlock;
                      break;
-@@ -216,7 +222,7 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
+@@ -215,7 +221,7 @@ public class BeaconBlockEntity extends BlockEntity implements MenuProvider, Name
                  entity.levels = updateBase(level, x, y, z);
              }
  

@@ -5,10 +5,10 @@ Subject: [PATCH] Upgrade Bukkit item meta data from 1.21.8 to 1.21.11
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java
-index 41a1b8f90dda3b6fb1e11e18c9ec97d0ab2af1c6..a1e68816213fcb536d6f02ace3a031f051d333dd 100644
+index 59579f5d4e2bff53253ef805920e9d350631eabb..145a652b383c8c370cd1d6dc0627c7d20ac97219 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java
-@@ -422,6 +422,11 @@ public final class CraftItemStack extends ItemStack {
+@@ -424,6 +424,11 @@ public final class CraftItemStack extends ItemStack {
              void skullCallback(final ResolvableProfile profile) {
                  itemStack.set(DataComponents.PROFILE, profile);
              }
@@ -20,7 +20,7 @@ index 41a1b8f90dda3b6fb1e11e18c9ec97d0ab2af1c6..a1e68816213fcb536d6f02ace3a031f0
          };
          // Paper end - support updating profile after resolving it
          ((CraftMetaItem) itemMeta).applyToItem(tag);
-@@ -477,6 +482,11 @@ public final class CraftItemStack extends ItemStack {
+@@ -479,6 +484,11 @@ public final class CraftItemStack extends ItemStack {
                  void skullCallback(final ResolvableProfile resolvableProfile) {
                      item.set(DataComponents.PROFILE, resolvableProfile);
                  }
@@ -103,7 +103,7 @@ index cc5acbb5f5c32c0564cfd972b3f93d01b81c475e..c45fe59319685c3b836f219918967105
  
      @Override
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java
-index 79aad0650217d864ab64570e87b45a6dde74942c..e296821173bc16485cac360131e0628f2f9bb5eb 100644
+index f0a23fa9f4745598fcfc06ce412fd2b3a518e86e..f585b8eb16a5bc9b731ba1cc5f831c85fc764a96 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftMetaItem.java
 @@ -220,6 +220,7 @@ public class CraftMetaItem implements ItemMeta, Damageable, Repairable, BlockDat

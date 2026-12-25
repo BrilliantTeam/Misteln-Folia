@@ -5,7 +5,7 @@ Subject: [PATCH] feat(dfu): handle attribute modifier and entity attribute
 
 
 diff --git a/net/minecraft/world/entity/ai/attributes/AttributeInstance.java b/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
-index 82fb9b7092ee37bb4b46ad9a352df64821259ddc..a3e182893ca8f5d2a1463234efddbe8fa6e66cbe 100644
+index c489b960985708b3aee4274c356beb950b872828..a4147334d2432757ea7077479e7db3a1a46fbf97 100644
 --- a/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
 +++ b/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
 @@ -201,7 +201,7 @@ public class AttributeInstance {

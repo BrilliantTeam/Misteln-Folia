@@ -5,10 +5,10 @@ Subject: [PATCH] Inject ReadOnlyPlayerTeleportEvent into teleportAsync
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index aeebbdeb8530b572871eb211d06e262b0dc901e1..50fdaf0dc566f9965ed664669993b394e74a37fd 100644
+index 5f972a92c4e9b43e318e614f12859e347eadcfbd..09566be8a69c0c9f463d1a3bdf3e3989d1a25a13 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4613,6 +4613,25 @@ public abstract class Entity
+@@ -4623,6 +4623,25 @@ public abstract class Entity
          }
  
          // TODO any events that can modify go HERE

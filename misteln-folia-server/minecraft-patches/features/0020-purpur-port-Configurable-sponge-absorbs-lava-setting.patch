@@ -5,7 +5,7 @@ Subject: [PATCH] purpur-port: Configurable sponge absorbs lava settings
 
 
 diff --git a/net/minecraft/world/level/block/SpongeBlock.java b/net/minecraft/world/level/block/SpongeBlock.java
-index 581e6d5c73b7bee7adbbfd1e2fe52fc71e0b8c2b..d4d41e2567f2dd5f2aa4650510b431ed1e526cfa 100644
+index d1fc81cce580ab70e5833d2cbca6b9d7b9f4c6a1..fdf2ebf230a1f30c3af189001820a283aca0f839 100644
 --- a/net/minecraft/world/level/block/SpongeBlock.java
 +++ b/net/minecraft/world/level/block/SpongeBlock.java
 @@ -58,7 +58,7 @@ public class SpongeBlock extends Block {

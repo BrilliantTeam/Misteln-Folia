@@ -36,18 +36,18 @@ index 30815c8970b1f1c88a3c7bb5fd36efd915f1687d..c63ac013c8199f93070bbd67ec5a1dce
          } else {
              final Optional<String> gitBranch = PaperVersionFetcher.BUILD_INFO.gitBranch();
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 4dec88d3445b4de22d686a1c8f3ad19c038ee640..e677f7f2a58bcbc471e17ed3db6487d1dcc4a160 100644
+index 3c92b76da369fe69fa325c5e4e461624d6563b12..3dacbe054ce250c7b15886627eb74b9dda3e5b40 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
-     @Override
-     protected LineReader buildReader(LineReaderBuilder builder) {
+@@ -63,7 +63,7 @@ public final class PaperConsole {
+ 
+     private LineReader buildReader(LineReaderBuilder builder) {
          builder
 -                .appName("Paper")
 +                .appName("Misteln-Folia") // Misteln-Folia
                  .variable(LineReader.HISTORY_FILE, PaperCacheDir.moveFromServerRootAndGet(".console_history", "console_history"))
-                 .completer(new ConsoleCommandCompleter(this.server))
-                 .option(LineReader.Option.COMPLETE_IN_WORD, true);
+                 .completer(new ConsoleCommandCompleter(this.server, this.commandView))
+                 .option(LineReader.Option.COMPLETE_IN_WORD, true)
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
 index 10a0be7a4db1a51579d113d279af7a9effe7f438..6b98560a31186764ebaa2852b442a3e4160185c1 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
@@ -95,7 +95,7 @@ index c4dcddc4db02ed3641d05fae31ead7c13205f841..81dcb6a56dfabcfccf8f9443d6486a73
                  // (async tasks must live with race-conditions if they attempt to cancel between these few lines of code)
              }
 diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
-index 5607f4cc8ca2f620461eb5e97d01d9db0d6b2303..de575e02139237d2353fac5ba43f50db58d552b5 100644
+index 9e6f13ab6453ae9c071254148a9a15f2356988e0..a023c5bf0d597df152690101d7bcd64a9f759763 100644
 --- a/src/main/java/org/spigotmc/WatchdogThread.java
 +++ b/src/main/java/org/spigotmc/WatchdogThread.java
 @@ -75,14 +75,14 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
@@ -107,7 +107,7 @@ index 5607f4cc8ca2f620461eb5e97d01d9db0d6b2303..de575e02139237d2353fac5ba43f50db
                      logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
                      logger.log(Level.SEVERE, "\t *Especially* if it looks like HTTP or MySQL operations are occurring");
                      logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
-                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
+                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing watchdog.timeout-seconds in paper-global.yml but note that this will replace the crash with LARGE lag spikes");
 -                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Paper bug, please report this to https://github.com/PaperMC/Paper/issues");
 +                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Misteln-Folia bug, please report this to https://github.com/BrilliantTeam/Misteln-Folia/issues"); // Misteln-Folia
                      logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");

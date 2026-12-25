@@ -5,10 +5,10 @@ Subject: [PATCH] Add main hand override for machine actions
 
 
 diff --git a/src/main/java/org/bukkit/entity/Player.java b/src/main/java/org/bukkit/entity/Player.java
-index e763c44f999df2814be8fbc2dfb9eceead2e77db..aaa60db6193b8d3d9daa5e9c21ce1b4ee65f7184 100644
+index 42427de7f7c8778f0dc689bbeed0d7593a58593c..2e85a8623e1c96c74e6cd537fd29eb001b408e54 100644
 --- a/src/main/java/org/bukkit/entity/Player.java
 +++ b/src/main/java/org/bukkit/entity/Player.java
-@@ -4005,6 +4005,8 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
+@@ -4017,6 +4017,8 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
      boolean isChunkSent(long chunkKey);
      // Paper end
  
