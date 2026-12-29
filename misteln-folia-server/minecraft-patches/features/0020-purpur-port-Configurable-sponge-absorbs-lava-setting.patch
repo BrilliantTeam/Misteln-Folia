@@ -5,15 +5,24 @@ Subject: [PATCH] purpur-port: Configurable sponge absorbs lava settings
 
 
 diff --git a/net/minecraft/world/level/block/SpongeBlock.java b/net/minecraft/world/level/block/SpongeBlock.java
-index d1fc81cce580ab70e5833d2cbca6b9d7b9f4c6a1..fdf2ebf230a1f30c3af189001820a283aca0f839 100644
+index 8d52048a5a3308df7efc2d77cf9716eb096428c0..1aabbbe9b0c32c2a23fc26d8886d0786d3690c78 100644
 --- a/net/minecraft/world/level/block/SpongeBlock.java
 +++ b/net/minecraft/world/level/block/SpongeBlock.java
 @@ -58,7 +58,7 @@ public class SpongeBlock extends Block {
-                 BlockState state = blockList.getBlockState(pos);
-                 FluidState fluidState = blockList.getFluidState(pos);
-                 // CraftBukkit end
+             } else {
+                 BlockState state = level.getBlockState(pos);
+                 FluidState fluidState = level.getFluidState(pos);
 -                if (!fluidState.is(FluidTags.WATER)) {
 +                if (!fluidState.is(FluidTags.WATER) && (!io.papermc.paper.configuration.GlobalConfiguration.get().purpurPort.spongeAbsorbsLava || !fluidState.is(FluidTags.LAVA))) { // purpur-port
                      return BlockPos.TraversalNodeStatus.SKIP;
-                 } else if (state.getBlock() instanceof BucketPickup bucketPickup && !bucketPickup.pickupBlock(null, blockList, pos, state).isEmpty()) { // CraftBukkit
+                 } else if (state.getBlock() instanceof BucketPickup bucketPickup && !bucketPickup.pickupBlock(null, level, pos, state).isEmpty()) {
                      return BlockPos.TraversalNodeStatus.ACCEPT;
+@@ -99,7 +99,7 @@ public class SpongeBlock extends Block {
+             BlockPos pos = snapshot.getPosition();
+             BlockState state = realLevel.getBlockState(pos);
+             BlockState newState = snapshot.getHandle();
+-            if (!state.getFluidState().is(FluidTags.WATER)) {
++            if (!state.getFluidState().is(FluidTags.WATER) && (!io.papermc.paper.configuration.GlobalConfiguration.get().purpurPort.spongeAbsorbsLava || !state.getFluidState().is(FluidTags.LAVA))) { // purpur-port
+                 continue;
+             }
+ 
