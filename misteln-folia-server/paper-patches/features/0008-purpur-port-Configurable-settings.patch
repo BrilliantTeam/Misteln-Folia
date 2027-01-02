@@ -5,7 +5,7 @@ Subject: [PATCH] purpur-port: Configurable settings
 
 
 diff --git a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
-index fe59bd2e1063379d8d6e72f406407f5d110aeb7c..1f76e139c2cd96d6e105e0a7e34608f591069f52 100644
+index cbb72fc6b84a4bd020d907d448c8e60308712715..5a3da9c542b324b8bc63e48f5196427e579f699e 100644
 --- a/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
 +++ b/src/main/java/io/papermc/paper/configuration/GlobalConfiguration.java
 @@ -853,4 +853,28 @@ public class GlobalConfiguration extends ConfigurationPart {

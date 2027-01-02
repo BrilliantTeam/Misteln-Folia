@@ -5,10 +5,10 @@ Subject: [PATCH] purpur-port: Configurable player Sleep Near Monsters settings
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 2b7364e4c66f02e6255bb4d0e16d788ce08f0fbf..1b4d7e4a75d0a4396905611e27a11e15d18856dd 100644
+index 502356ed80c068f596472fe06dfb97f7882a4b0d..67e01f157c75f6cfe2feb7e998678ffeb9e4121a 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -2263,7 +2263,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2269,7 +2269,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
                          new AABB(bedCenter.x() - 8.0, bedCenter.y() - 5.0, bedCenter.z() - 8.0, bedCenter.x() + 8.0, bedCenter.y() + 5.0, bedCenter.z() + 8.0),
                          monster -> monster.isPreventingPlayerRest(this.level(), this)
                      );

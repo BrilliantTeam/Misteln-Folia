@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: RICE0707 <master.end.9377@gmail.com>
+Date: Sat, 2 Jan 2027 09:49:27 +0800
+Subject: [PATCH] Do not check threads for player attributes
+
+
+diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
+index 030a9b6020f071a52054c74c03e8806693185543..98e8f697b8f7fc14dd0a5ea28c7b1f980b28fade 100644
+--- a/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
++++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftLivingEntity.java
+@@ -1,6 +1,5 @@
+ package org.bukkit.craftbukkit.entity;
+ 
+-import ca.spottedleaf.moonrise.common.util.TickThread;
+ import com.google.common.base.Preconditions;
+ import com.google.common.collect.Sets;
+ import io.papermc.paper.adventure.PaperAdventure;
+@@ -780,13 +779,13 @@ public class CraftLivingEntity extends CraftEntity implements LivingEntity {
+ 
+     @Override
+     public AttributeInstance getAttribute(Attribute attribute) {
+-        TickThread.ensureTickThread(this.getHandleRaw(), "Cannot retrieve attributes asynchronously");
++        // Misteln - getHandle() already checks non-players, plugins read player attributes off the region thread
+         return this.getHandle().craftAttributes.getAttribute(attribute);
+     }
+ 
+     @Override
+     public void registerAttribute(Attribute attribute) {
+-        TickThread.ensureTickThread(this.getHandleRaw(), "Cannot update attributes asynchronously");
++        // Misteln - getHandle() already checks non-players, plugins read player attributes off the region thread
+         this.getHandle().craftAttributes.registerAttribute(attribute);
+     }
+ 

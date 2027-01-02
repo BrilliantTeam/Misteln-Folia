@@ -5,16 +5,16 @@ Subject: [PATCH] Allow-sand-duplication
 
 
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 09566be8a69c0c9f463d1a3bdf3e3989d1a25a13..dc5f5b867c57c1377de47041ee772137761c251f 100644
+index 4e2311dfc7e0b36189e3e0fbaa994c088147e826..379a9623e0fe107c4f99eeccd1b5f2fb70c3be59 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -4757,13 +4757,16 @@ public abstract class Entity
+@@ -4758,13 +4758,16 @@ public abstract class Entity
                          targetPos, 16, // load 16 blocks to be safe from block physics
                          ca.spottedleaf.concurrentutil.util.Priority.HIGH,
                          (chunks) -> {
--                            net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(destination, targetPos.below(), true, null);
+-                            if (!this.isSpectator()) net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(destination, targetPos.below(), true, null);
 +                            // Misteln-Folia start - Vanilla end teleportation, the platform is created once the entity arrived (see portalToAsync)
-+                            // net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(destination, targetPos.below(), true, null);
++                            // if (!this.isSpectator()) net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(destination, targetPos.below(), true, null);
 +                            Vec3 finalPos = Vec3.atBottomCenterOf(this instanceof net.minecraft.world.entity.player.Player ? targetPos.below() : targetPos);
 +                            // Misteln-Folia end
  
@@ -27,19 +27,19 @@ index 09566be8a69c0c9f463d1a3bdf3e3989d1a25a13..dc5f5b867c57c1377de47041ee772137
                                      false, false,
                                      Relative.union(Relative.DELTA, Set.of(Relative.X_ROT)),
                                      TeleportTransition.PLAY_PORTAL_SOUND.then(TeleportTransition.PLACE_PORTAL_TICKET),
-@@ -4966,6 +4969,11 @@ public abstract class Entity
+@@ -4967,6 +4970,11 @@ public abstract class Entity
              || !this.canPortalAsync(destination, takePassengers)) {
              return false;
          }
 +        // Misteln-Folia start - sync end platform spawning & entity teleportation
 +        final java.util.function.Consumer<Entity> tpComplete = type == PortalType.END && destination.getTypeKey() == net.minecraft.world.level.dimension.LevelStem.END
-+                        ? e -> net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(destination, ServerLevel.END_SPAWN_POINT.below(), true, null)
++                        ? e -> { if (!e.isSpectator()) net.minecraft.world.level.levelgen.feature.EndPlatformFeature.createEndPlatform(destination, ServerLevel.END_SPAWN_POINT.below(), true, null); }
 +                        : teleportComplete;
 +        // Misteln-Folia end - sync end platform spawning & entity teleportation
  
          Vec3 initialPosition = this.position();
          ChunkPos initialPositionChunk = new ChunkPos(
-@@ -5030,8 +5038,8 @@ public abstract class Entity
+@@ -5031,8 +5039,8 @@ public abstract class Entity
                          info.postTeleportTransition().onTransition(teleported);
                      }
  
